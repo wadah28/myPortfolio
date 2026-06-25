@@ -14,90 +14,92 @@ import "./styles.css";
 const skills = [
   {
     name: "Java",
-    value: 40,
-    note: "Objektorientierung, Basics, kleine Anwendungen",
-    color: "#4fd1c5",
-  },
-  {
-    name: "C",
-    value: 20,
-    note: "Grundlagen, Speicherdenken, strukturierte Programme",
-    color: "#f4b860",
+    value: 37,
+    note: "Java-Anteil aus den  GitHub-Projekten",
+    color: "#d1784f",
   },
   {
     name: "Web",
-    value: 20,
-    note: "HTML, CSS, JavaScript und PHP",
-    color: "#7dd3fc",
+    value: 25,
+    note: "HTML, CSS und JavaScript aus den Projekten",
+    color: "#7dfc8e",
   },
   {
     name: "Python",
-    value: 20,
-    note: "Scripting, Logik, Automatisierung",
-    color: "#a7f3d0",
+    value: 11,
+    note: "Python-Anteil aus KI- und Suchalgorithmus-Projekten",
+    color: "#5328c9",
+  },
+  {
+    name: "C/C++",
+    value: 8,
+    note: "C, C++ und CMake-Anteil",
+    color: "#f4b860",
+  },
+  {
+    name: "Weitere",
+    value: 19,
+    note: "Dart, Swift, Kotlin, Shell und weitere Projektanteile",
+    color: "#91f2e8",
   },
 ];
 
 const projects = [
   {
     name: "KI_minMax_UCS",
+    href: "https://github.com/wadah28/KI_minMax_UCS",
     language: "Python",
-    updated: "Updated last month",
+    updated: "Aktualisiert am 20. Mai 2026",
     accent: "#4f9fe5",
     description: "KI-Projekt mit MinMax- und UCS-Ansatz.",
   },
   {
-    name: "LeetCode",
-    language: "Java",
-    updated: "Updated on May 19",
-    accent: "#d59625",
-    description: "Sammlung von Algorithmus- und Coding-Aufgaben.",
-  },
-  {
-    name: "RailDesk",
-    language: "Java",
-    updated: "Updated on May 12",
-    accent: "#d59625",
-    description: "Java-Projekt rund um Verwaltung und Logik.",
-  },
-  {
-    name: "ChoasBank_Spring",
-    language: "Java",
-    updated: "Updated on May 12",
-    accent: "#d59625",
-    description: "Spring-Projekt fuer Bank- und Backend-Funktionen.",
-  },
-  {
-    name: "PrinterIssue_SpringFW",
-    language: "Java",
-    updated: "Updated on May 12",
-    accent: "#d59625",
-    description: "Spring Framework Projekt fuer Printer-Issue-Handling.",
-  },
-  {
     name: "MazeBot",
+    href: "https://github.com/wadah28/MazeBot",
     language: "Java",
-    updated: "Updated on May 12",
+    updated: "Aktualisiert am 12. Mai 2026",
     accent: "#d59625",
-    description: "Bot-Projekt mit Maze-Logik und Java-Basics.",
+    description: "Bot-Projekt mit Maze-Logik, Java und Web-Anteilen.",
+  },
+  {
+    name: "WebEntwicklungPosterManager",
+    href: "https://github.com/wadah28/WebEntwicklungPosterManager",
+    language: "HTML",
+    updated: "Aktualisiert am 22. April 2026",
+    accent: "#7dd3fc",
+    description: "Webanwendung zum Erstellen und Verwalten von Postern.",
+  },
+  {
+    name: "Astar",
+    href: "https://github.com/wadah28/Astar",
+    language: "Python",
+    updated: "Aktualisiert am 24. Juni 2026",
+    accent: "#4f9fe5",
+    description: "Python-Projekt zum A*-Suchalgorithmus.",
+  },
+  {
+    name: "ManagmentApp",
+    href: "https://github.com/wadah28/ManagmentApp",
+    language: "Java",
+    updated: "Aktualisiert am 25. Juni 2026",
+    accent: "#d59625",
+    description: "Management-App fuer die Verwaltung von Mitarbeitern.",
+  },
+  {
+    name: "knowledge_base_reasoning",
+    href: "https://github.com/wadah28/knowledge_base_reasoning",
+    language: "Python",
+    updated: "Aktualisiert am 25. Juni 2026",
+    accent: "#4f9fe5",
+    description: "Python-Projekt fuer Knowledge-Base-Reasoning.",
   },
 ];
 
 const linkPlaceholders = [
   {
     label: "GitHub",
-    href: "#",
+    href: "https://github.com/wadah28",
     icon: Github,
-  },
-  {
-    label: "E-Mail",
-    href: "#",
-    icon: Mail,
-  },
-  {
-    label: "Weitere Links",
-    href: "#",
-    icon: ArrowUpRight,
   },
 ];
 
@@ -109,7 +111,7 @@ function SkillsDonut() {
       <div className="donut-panel">
         <div
           className="donut"
-          aria-label="Skill-Verteilung: Java 40 Prozent, C 20 Prozent, Web 20 Prozent, Python 20 Prozent"
+          aria-label="Skill-Verteilung aus den gepinnten GitHub-Projekten: Java 37 Prozent, Web 25 Prozent, Python 11 Prozent, C/C++ 8 Prozent, Weitere 19 Prozent"
         >
           <svg viewBox="0 0 220 220" role="img">
             <circle className="donut-track" cx="110" cy="110" r="78" />
@@ -160,7 +162,13 @@ function SkillsDonut() {
 
 function ProjectCard({ project }) {
   return (
-    <a className="project-card" href="#" aria-label={`${project.name} auf GitHub oeffnen`}>
+    <a
+      className="project-card"
+      href={project.href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${project.name} auf GitHub oeffnen`}
+    >
       <div className="project-title">
         <FolderGit2 size={22} />
         <h3>{project.name}</h3>
@@ -184,7 +192,7 @@ function App() {
       <section className="hero" aria-labelledby="hero-title">
         <nav className="topbar" aria-label="Hauptnavigation">
           <a className="brand" href="#top" aria-label="Startseite">
-            <Terminal size={22} />
+            <Terminal size={50} />
             <span>Mein Portfolio</span>
           </a>
           <div className="nav-links">
@@ -196,12 +204,12 @@ function App() {
 
         <div className="hero-content" id="top">
           <div className="eyebrow">
-            <Sparkles size={18} />
+            <Sparkles size={40} />
             Developer Portfolio
           </div>
           <h1 id="hero-title">Hallo, ich baue digitale Ideen mit Code.</h1>
           <p>
-            Eine moderne Portfolio-Seite fuer meine Programmier-Skills, Projekte
+            meine Programmier-Skills, Projekte
             und spaeter meine wichtigsten Links.
           </p>
           <div className="hero-actions">
@@ -224,8 +232,8 @@ function App() {
           </span>
           <h2 id="skills-title">Was ich kann</h2>
           <p>
-            Ein Kreis zeigt die komplette Verteilung meiner aktuellen Skills:
-            Java, C, Web und Python zusammen als animierte Grafik.
+            Ein Kreis zeigt die Verteilung aus den gepinnten GitHub-Projekten:
+            Java, Web, Python, C/C++ und weitere Anteile als animierte Grafik.
           </p>
         </div>
 
@@ -240,8 +248,8 @@ function App() {
           </span>
           <h2 id="projects-title">Meine Projekte</h2>
           <p>
-            Hier ist Platz fuer deine GitHub-Projekte. Die Karten sind schon
-            vorbereitet, damit du spaeter nur noch die echten Links eintragen musst.
+            Sechs ausgewaehlte Repositories aus meinem GitHub-Profil, die meine
+            wichtigsten Projektbereiche zeigen.
           </p>
         </div>
 
@@ -255,12 +263,16 @@ function App() {
       <section className="links-section" id="links" aria-labelledby="links-title">
         <div className="section-heading compact">
           <span>Links</span>
-          <h2 id="links-title">Platz fuer GitHub und weitere Profile</h2>
         </div>
 
         <div className="link-grid">
           {linkPlaceholders.map(({ label, href, icon: Icon }) => (
-            <a className="profile-link" href={href} key={label}>
+            <a
+              className="profile-link"
+              href={href}
+              key={label}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel={href.startsWith("http") ? "noreferrer" : undefined}>
               <Icon size={21} />
               <span>{label}</span>
               <ArrowUpRight size={18} />
